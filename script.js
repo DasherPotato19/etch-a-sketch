@@ -1,40 +1,145 @@
-const grid = document.querySelector("#grid");
+// The grid of squares
+const body = document.querySelector("body");
 
-for (let i=0; i<16; i++) {
-    // Creates a container
-    let container = document.createElement("div");
+let grid = document.createElement("div");
+grid.setAttribute("id", "#grid");
 
-    // Adds a "row" ID
-    container.setAttribute("id", "row");
+body.appendChild(grid);
 
-    // 16 times
-    for (let j=0; j<16; j++) {
-        // Creates a square
-        let square = document.createElement("div");
+// The input field
+const gridSizeInput = document.querySelector("#grid-size");
 
-        // Adds a "square" id
-        square.setAttribute("id", "square");
-        
-        // Adds it to the container
-        container.appendChild(square);
-    }
-    
-    // Adds the container to the file
-    grid.appendChild(container);
-
-}
-
-// Hover effect
-const squares = document.querySelectorAll("#square");
+// The "sumbit" button
+const submitButton = document.querySelector("#submit");
 
 // Change colour function, it works with any kind of colour
-function changeColor(cell, colour) {
-    cell.style.backgroundColor = colour;
+function changeColor(cell) {
+
+    function getLightness(r,g,b) {
+        // Make r, g, and b fractions of 1
+        r /= 255;
+        g /= 255;
+        b /= 255;
+
+        // Find greatest and smallest channel values
+        let cmin = Math.min(r,g,b),
+            cmax = Math.max(r,g,b),
+            delta = cmax - cmin,
+            h = 0,
+            s = 0,
+            l = 0;
+        
+        if (delta == 0)
+            h = 0;
+        // Red is max
+        else if (cmax == r)
+            h = ((g - b) / delta) % 6;
+        // Green is max
+        else if (cmax == g)
+            h = (b - r) / delta + 2;
+        // Blue is max
+        else
+            h = (r - g) / delta + 4;
+
+        h = Math.round(h * 60);
+    
+        // Make negative hues positive behind 360°
+        if (h < 0)
+            h += 360;
+
+        // Calculate lightness
+        l = (cmax + cmin) / 2;
+
+        // Calculate saturation
+        s = delta == 0 ? 0 : delta / (1 - Math.abs(2 * l - 1));
+    
+        // Multiply l and s by 100
+        s = +(s * 100).toFixed(1);
+        l = +(l * 100).toFixed(1);
+
+        return l;
+    }
+    // Get the r, g and b
+    let c = getComputedStyle(cell).backgroundColor;
+    let r = 255;
+    let g = 255;
+    let b = 255;
+    let colorsRGB = [];
+
+    if (c[3] !== "a") {
+        colorsRGB = c.slice(4).split(", ");
+        r = parseInt(colorsRGB[0]);
+        g = parseInt(colorsRGB[1]);
+        b = parseInt(colorsRGB[2].slice(0, -1));
+    }
+
+    let lightness = getLightness(r, g, b);
+
+    let hue = Math.floor(Math.random() * 360);
+    let saturation = Math.floor(Math.random() * 100);
+    let brightness = lightness - 10;
+
+    let color = `hsl(${hue}, ${saturation}%, ${brightness}%)`;
+    cell.style.backgroundColor = color;
 }
 
-// For every single square add an event listener
-squares.forEach((square) => {
-    square.addEventListener("mouseenter", () => {
-        changeColor(square, "#FF0000");
+// Function to create a grid
+function createGrid(size) {
+
+    // Removes the rows
+    let rows = document.querySelectorAll("#row");
+    rows.forEach((row) => {
+        grid.removeChild(row);
     });
+
+    for (let i=0; i<size; i++) {
+        // Creates a container
+        let container = document.createElement("div");
+
+        // Adds a "row" ID
+        container.setAttribute("id", "row");
+
+        // 16 times
+        for (let j=0; j<size; j++) {
+            // Creates a square
+            let square = document.createElement("div");
+
+            // Adds a "square" id
+            square.setAttribute("id", "square");
+
+            // Adds width and height
+            square.style.width = `${600 / size}px`;
+            square.style.height = `${600 / size}px`;
+            square.style.border = "1px solid black";
+        
+            // Adds it to the container
+            container.appendChild(square);
+        }
+    
+        // Adds the container to the file
+        grid.appendChild(container);
+    }
+
+    // Sets the new width of the container
+    grid.style.width = "600px";
+    grid.style.border = "5px solid black";
+
+    // Hover effect
+    const squares = document.querySelectorAll("#square");
+
+    // For every single square add an event listener
+    squares.forEach((square) => {
+        square.addEventListener("mouseenter", () => {
+            changeColor(square);
+        });
 });
+}
+
+// Original grid
+createGrid(16);
+
+// When you submit
+submitButton.addEventListener(("click"), () => {
+    createGrid(gridSizeInput.value);
+});
+
