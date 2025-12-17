@@ -6,12 +6,30 @@
     <title>Etch-a-sketch</title>
     <link rel="stylesheet" href="./style.css">
     <script defer src="./script.js"></script>
+
+    <!-- Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Story+Script&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
 </head>
 <body>
-    <h1>Etch a sketch</h1>
-    <label for="size">Enter the size of the grid: </label>
-    <input type="number" name="size" id="grid-size" min="1" max="100">
-    <button id="submit">Create</button>
+    <h1 class="story-script-regular">Etch-a-sketch</h1>
+    
+    <div id="input-container">
+        
+        <div id="input-div" class="inter">
+            <label for="size">Enter the size of the grid: </label>
+            <input type="number" name="size" id="grid-size" min="1" max="100">
+        </div>
+
+        <button class="inter" id="submit">Create</button>
+    </div>
 
 </body>
 </html>

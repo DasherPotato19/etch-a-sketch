@@ -116,6 +116,10 @@ function createGrid(size) {
             container.appendChild(square);
         }
     
+        // Adds some extra format
+        grid.style.margin = "0px auto";
+        grid.style.backgroundColor = "white";
+
         // Adds the container to the file
         grid.appendChild(container);
     }

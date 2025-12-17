@@ -1,3 +1,5 @@
+/* Grid */
+
 #square {
     border: 1px solid black;
 }
@@ -6,10 +8,76 @@
     display: flex;
 }
 
-#grid {
-    border: 5px solid black;
+/* Everything else */
 
-    /* Cantidad cuadrados * ancho de cuadrados */
-    width: 600px;
-    height: 600px;
+body {
+    background-color: #2DCD47;
+}
+
+h1 {
+    font-size: 72px;
+    text-align: center;
+
+    background-color: #4EEB67;
+    border-radius: 10px;
+    width: fit-content;
+
+    margin: 0px auto;
+    padding: 0px 15px;
+
+
+}
+
+label {
+    font-size: 22px;
+}
+
+button {
+    font-size: 22px;
+    font-weight: 750;
+
+    padding: 5px 16px;
+    border-width: 0px;
+    border-radius: 10px;
+
+    background-color: yellow;
+}
+
+button:hover {
+    background-color: #FFBA00;
+}
+
+button:active {
+    background-color: #0045FF;
+    color: white;
+}
+
+#input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+
+    font-weight: 400;
+
+    padding-top: 30px;
+    padding-bottom: 20px;
+}
+
+#input-div {
+    display: flex;
+    gap: 20px;
+}
+
+/* Fonts */
+.story-script-regular {
+  font-family: "Story Script", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.inter {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
 }
