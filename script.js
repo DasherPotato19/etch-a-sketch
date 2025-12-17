@@ -20,6 +20,21 @@ for (let i=0; i<16; i++) {
     }
     
     // Adds the container to the file
-    grid.appendChild(container)
+    grid.appendChild(container);
 
 }
+
+// Hover effect
+const squares = document.querySelectorAll("#square");
+
+// Change colour function, it works with any kind of colour
+function changeColor(cell, colour) {
+    cell.style.backgroundColor = colour;
+}
+
+// For every single square add an event listener
+squares.forEach((square) => {
+    square.addEventListener("mouseenter", () => {
+        changeColor(square, "#FF0000");
+    });
+});
