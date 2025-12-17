@@ -108,13 +108,17 @@ function createGrid(size) {
             square.setAttribute("id", "square");
 
             // Adds width and height
-            square.style.width = `${600 / size}px`;
-            square.style.height = `${600 / size}px`;
-            square.style.border = "1px solid black";
+            square.style.width = `${100 / size}%`;
+            square.style.height = `${100}%`;
+            square.style.outline = "1px solid black";
+
+            square.style.backgroundColor = "white";
         
             // Adds it to the container
             container.appendChild(square);
         }
+
+        container.style.height = `${100 / size}%`;
     
         // Adds some extra format
         grid.style.margin = "0px auto";
@@ -126,7 +130,8 @@ function createGrid(size) {
 
     // Sets the new width of the container
     grid.style.width = "600px";
-    grid.style.border = "5px solid black";
+    grid.style.height = "600px";
+    grid.style.outline = "5px solid black";
 
     // Hover effect
     const squares = document.querySelectorAll("#square");

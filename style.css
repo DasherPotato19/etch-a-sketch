@@ -1,9 +1,5 @@
 /* Grid */
 
-#square {
-    border: 1px solid black;
-}
-
 #row {
     display: flex;
 }
