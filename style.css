@@ -1,0 +1,16 @@
+#square {
+    border: 1px solid black;
+    width: 30px;
+    height: 30px;
+}
+
+#row {
+    display: flex;
+}
+
+#grid {
+    border: 5px solid black;
+
+    /* Cantidad cuadrados * ancho de cuadrados */
+    width: 480px;
+}
